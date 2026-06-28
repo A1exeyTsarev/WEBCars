@@ -1,0 +1,472 @@
+﻿/* cars-site.css — стили сайта каталога автомобилей.
+   Верхняя панель, фон, карточки автомобилей, форма и ошибки. */
+
+:root {
+    --color-surface: #ffffff;
+    --color-text: #1f2937;
+    --color-muted: #6b7280;
+    --color-primary: #2563eb;
+    --color-primary-dark: #1d4ed8;
+    --color-success: #22c55e;
+    --color-warning: #f59e0b;
+    --color-danger: #dc2626;
+    --color-border: #e5e7eb;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--color-text);
+    /* Приятный фон-градиент на всю страницу */
+    background: linear-gradient(180deg, #eef2ff 0%, #f6f7fb 320px, #f6f7fb 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Верхняя панель ===== */
+.site-header {
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+    color: #fff;
+}
+
+.site-header__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.site-header__brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+}
+
+    .site-header__brand:hover {
+        opacity: 0.9;
+    }
+
+.site-header__nav {
+    display: flex;
+    gap: 18px;
+    flex-grow: 1;
+}
+
+    .site-header__nav a {
+        color: #fff;
+        text-decoration: none;
+        opacity: .9;
+        padding: 5px 10px;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+        .site-header__nav a:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+/* ===== Основная область и подвал ===== */
+.site-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 16px;
+    flex: 1;
+}
+
+.site-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    color: var(--color-muted);
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+    margin-top: auto;
+}
+
+/* ===== Заголовки страниц ===== */
+.cars-page__header,
+.form-page__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+    .cars-page__header h1,
+    .form-page__header h1 {
+        margin: 0;
+        font-size: 1.8rem;
+    }
+
+/* ===== Кнопки ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+    transition: 0.3s;
+}
+
+    .btn:hover {
+        border-color: var(--color-primary);
+        transform: translateY(-2px);
+    }
+
+.btn--primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+    .btn--primary:hover {
+        background: var(--color-primary-dark);
+        color: #fff;
+    }
+
+.btn--success {
+    background: var(--color-success);
+    border-color: var(--color-success);
+    color: #fff;
+}
+
+    .btn--success:hover {
+        background: #16a34a;
+        color: #fff;
+    }
+
+/* ===== Панель сортировки ===== */
+.sort-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: var(--color-surface);
+    padding: 15px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.sort-bar__label {
+    color: var(--color-muted);
+    margin-right: 4px;
+    font-weight: 600;
+}
+
+.sort-bar__btn {
+    padding: 6px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: .9rem;
+    transition: 0.3s;
+}
+
+    .sort-bar__btn:hover {
+        border-color: var(--color-primary);
+        background: #f0f7ff;
+    }
+
+    .sort-bar__btn.is-active {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+    }
+
+/* ===== Сетка карточек ===== */
+.cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 10px;
+}
+
+/* ===== Карточка автомобиля ===== */
+.car-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform .15s, box-shadow .15s;
+}
+
+    .car-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+    }
+
+/* Статусы карточек */
+.car-card--in-stock {
+    border-left: 5px solid var(--color-success);
+    border-top: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.car-card--on-order {
+    border-left: 5px solid var(--color-warning);
+    border-top: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.car-card__image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #e5e7eb;
+}
+
+.car-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px 20px;
+}
+
+.car-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.car-card__title {
+    margin: 8px 0 4px 0;
+    font-size: 1.2rem;
+    color: var(--color-text);
+}
+
+.car-card__year {
+    color: var(--color-muted);
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.car-card__description {
+    margin: 8px 0 0 0;
+    color: #374151;
+    line-height: 1.6;
+}
+
+/* ===== Статусы и типы ===== */
+.status {
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.status--in-stock {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status--on-order {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.body-type {
+    font-size: .8rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: var(--color-primary-dark);
+}
+
+.cars-empty {
+    color: var(--color-muted);
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 60px 20px;
+}
+
+/* ===== Форма ===== */
+.car-form {
+    max-width: 640px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+    .form-field label,
+    .form-field legend {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: var(--color-text);
+    }
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font: inherit;
+    transition: 0.3s;
+}
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+    }
+
+    .form-control:disabled {
+        background: #f3f4f6;
+        cursor: not-allowed;
+    }
+
+.form-field--radio {
+    border: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 20px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+    .radio input[type="radio"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+    }
+
+/* ===== Ошибки валидации (единый стиль) ===== */
+.field-error,
+.field-validation-error {
+    display: block;
+    margin-top: 6px;
+    color: var(--color-danger);
+    font-size: .85rem;
+}
+
+.input-validation-error {
+    border-color: var(--color-danger) !important;
+    background: #fef2f2;
+}
+
+.validation-summary,
+.validation-summary-errors {
+    border: 1px solid var(--color-danger);
+    background: #fef2f2;
+    color: var(--color-danger);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+    .validation-summary ul,
+    .validation-summary-errors ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+.validation-summary-valid {
+    display: none;
+}
+
+/* ===== Счетчик новостей ===== */
+.counter {
+    color: var(--color-muted);
+    font-size: .95rem;
+    margin-bottom: 16px;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+    .cars-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sort-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sort-bar__label {
+        margin-bottom: 5px;
+    }
+
+    .cars-page__header,
+    .form-page__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .site-header__inner {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .site-header__nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .car-form {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .car-card__meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .car-card__title {
+        font-size: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .radio {
+        display: block;
+        margin-bottom: 8px;
+    }
+}

@@ -1,0 +1,68 @@
+﻿@* Форма добавления автомобиля *@
+@model WEBCars.Models.Car
+@{
+    ViewData["Title"] = "Добавление автомобиля";
+}
+
+<section class="form-page">
+    <header class="form-page__header">
+        <h1>Добавление автомобиля</h1>
+        <a class="btn" asp-action="Index">← К списку</a>
+    </header>
+
+    <form asp-action="Create" method="post" class="car-form">
+        @* Общий блок ошибок над формой *@
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        @* Фотография автомобиля (ссылка на изображение) *@
+        <div class="form-field">
+            <label asp-for="ImageUrl">Фотография автомобиля</label>
+            <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/car.jpg" />
+            <span asp-validation-for="ImageUrl" class="field-error"></span>
+        </div>
+
+        @* Полное название модели *@
+        <div class="form-field">
+            <label asp-for="ModelName">Полное название модели</label>
+            <input asp-for="ModelName" class="form-control" placeholder="Например: Toyota Camry" />
+            <span asp-validation-for="ModelName" class="field-error"></span>
+        </div>
+
+        @* Год выпуска *@
+        <div class="form-field">
+            <label asp-for="Year">Год выпуска</label>
+            <input asp-for="Year" class="form-control" type="number" placeholder="Например: 2020" />
+            <span asp-validation-for="Year" class="field-error"></span>
+        </div>
+
+        @* Краткое техническое описание *@
+        <div class="form-field">
+            <label asp-for="Description">Краткое техническое описание</label>
+            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Краткое описание характеристик..."></textarea>
+            <span asp-validation-for="Description" class="field-error"></span>
+        </div>
+
+        @* Выпадающий список типов кузова *@
+        <div class="form-field">
+            <label asp-for="BodyTypeId">Тип кузова</label>
+            <select asp-for="BodyTypeId" class="form-control" asp-items="ViewBag.BodyTypes">
+                <option value="">-- Выберите тип кузова --</option>
+            </select>
+            <span asp-validation-for="BodyTypeId" class="field-error"></span>
+        </div>
+
+        @* Статус предложения — две радиокнопки *@
+        <fieldset class="form-field form-field--radio">
+            <legend>Статус предложения</legend>
+            <label class="radio">
+                <input type="radio" asp-for="InStock" value="true" checked /> В наличии
+            </label>
+            <label class="radio">
+                <input type="radio" asp-for="InStock" value="false" /> Под заказ
+            </label>
+        </fieldset>
+
+        <button type="submit" class="btn btn--primary">Добавить автомобиль</button>
+        <a asp-action="Index" class="btn">Отмена</a>
+    </form>
+</section>
